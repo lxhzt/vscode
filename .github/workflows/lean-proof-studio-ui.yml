@@ -4,6 +4,7 @@ on:
     branches: [lean-proof-studio]
     paths:
       - 'extensions/lean-classroom/**'
+      - 'build/gulpfile.extensions.ts'
       - '.github/workflows/lean-proof-studio-ui.yml'
   workflow_dispatch:
 permissions:
