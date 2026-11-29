@@ -1,0 +1,99 @@
+{
+  "name": "lean-classroom",
+  "displayName": "Lean Proof Studio",
+  "description": "A focused university mathematics proof-checking workspace for Lean 4.",
+  "version": "0.1.0",
+  "publisher": "local-lean",
+  "license": "MIT",
+  "engines": { "vscode": "^1.149.0" },
+  "categories": ["Programming Languages", "Education"],
+  "main": "./out/extension",
+  "activationEvents": ["onStartupFinished", "onView:leanProof.status", "onCommand:leanProof.verify"],
+  "scripts": {
+    "compile": "gulp compile-extension:lean-classroom",
+    "watch": "gulp watch-extension:lean-classroom"
+  },
+  "contributes": {
+    "languages": [{
+      "id": "lean4",
+      "aliases": ["Lean 4", "lean4"],
+      "extensions": [".lean"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "lean4",
+      "scopeName": "source.lean4",
+      "path": "./syntaxes/lean.tmLanguage.json"
+    }],
+    "viewsContainers": {
+      "activitybar": [{
+        "id": "leanProof",
+        "title": "Lean Proof",
+        "icon": "resources/lean-proof.svg"
+      }]
+    },
+    "views": {
+      "leanProof": [
+        { "id": "leanProof.status", "name": "Proof Overview", "type": "webview" },
+        { "id": "leanProof.goals", "name": "Current Goals", "type": "webview" },
+        { "id": "leanProof.axioms", "name": "Axiom Audit", "type": "webview" }
+      ]
+    },
+    "commands": [
+      {
+        "command": "leanProof.verify",
+        "title": "Lean Proof: Verify Current File",
+        "category": "Lean Proof",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "leanProof.refresh",
+        "title": "Lean Proof: Refresh Panels",
+        "category": "Lean Proof",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/title": [{
+        "command": "leanProof.verify",
+        "when": "resourceLangId == lean4",
+        "group": "navigation"
+      }],
+      "editor/context": [{
+        "command": "leanProof.verify",
+        "when": "resourceLangId == lean4",
+        "group": "navigation@90"
+      }],
+      "commandPalette": [{ "command": "leanProof.refresh" }]
+    },
+    "keybindings": [{
+      "command": "leanProof.verify",
+      "key": "ctrl+shift+enter",
+      "mac": "cmd+shift+enter",
+      "when": "editorTextFocus && resourceLangId == lean4"
+    }],
+    "configuration": {
+      "title": "Lean Proof Studio",
+      "properties": {
+        "leanProof.runtimePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to the bundled Lean runtime."
+        },
+        "leanProof.verifyTimeout": {
+          "type": "number",
+          "default": 300,
+          "minimum": 1,
+          "maximum": 3600,
+          "description": "Maximum time in seconds for a complete proof verification."
+        },
+        "leanProof.allowedAxioms": {
+          "type": "array",
+          "default": ["propext", "Classical.choice", "Quot.sound"],
+          "items": { "type": "string" },
+          "description": "Axioms permitted by the university proof-checking policy."
+        }
+      }
+    }
+  }
+}
