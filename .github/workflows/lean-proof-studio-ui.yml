@@ -1,0 +1,26 @@
+name: Lean Proof Studio UI - TypeScript check
+on:
+  push:
+    branches: [lean-proof-studio]
+    paths:
+      - 'extensions/lean-classroom/**'
+      - '.github/workflows/lean-proof-studio-ui.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile-extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install repository dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Compile Lean Classroom extension
+        run: pnpm gulp compile-extension:lean-classroom
