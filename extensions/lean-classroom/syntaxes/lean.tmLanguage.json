@@ -1,0 +1,45 @@
+{
+  "scopeName": "source.lean4",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#commands" },
+    { "include": "#keywords" },
+    { "include": "#tactics" },
+    { "include": "#types" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-dash.lean", "match": "--.*$" },
+        { "name": "comment.block.lean", "begin": "/-", "end": "-/" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.double.lean", "begin": "\"","end": "\"","patterns": [{ "name": "constant.character.escape.lean", "match": "\\\\." }] }
+      ]
+    },
+    "commands": {
+      "name": "keyword.declaration.lean",
+      "match": "\\b(import|namespace|section|end|theorem|lemma|example|def|abbrev|opaque|axiom|inductive|structure|class|instance|deriving|open|export)\\b"
+    },
+    "keywords": {
+      "name": "keyword.control.lean",
+      "match": "\\b(by|where|let|have|show|fun|match|with|if|then|else|do|return|for|in|unless|termination_by|decreasing_by|extends)\\b"
+    },
+    "tactics": {
+      "name": "support.function.tactic.lean",
+      "match": "\\b(simp|simpa|rw|rfl|exact|apply|intro|intros|constructor|cases|induction|omega|norm_num|aesop|decide|tauto|ring|linarith|nlinarith|simp_all|assumption|trivial|contradiction|subst|refine|calc|ext|push_neg)\\b"
+    },
+    "types": {
+      "name": "support.type.lean",
+      "match": "\\b(Nat|Int|Rat|Real|Bool|Prop|Type|String|List|Option|Array|Fin|Set|Multiset|True|False|And|Or|Not|Exists|Iff)\\b"
+    },
+    "numbers": {
+      "name": "constant.numeric.lean",
+      "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+    }
+  }
+}
