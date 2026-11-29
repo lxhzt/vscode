@@ -23,5 +23,7 @@ jobs:
           corepack prepare pnpm@12.16.0 --activate
       - name: Install repository dependencies
         run: pnpm install --no-frozen-lockfile --ignore-scripts
+      - name: Install build tooling dependencies
+        run: pnpm --dir build install --no-frozen-lockfile --ignore-scripts
       - name: Compile Lean Classroom extension
         run: pnpm gulp compile-extension:lean-classroom
